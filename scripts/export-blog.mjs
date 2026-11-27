@@ -92,7 +92,7 @@ async function main(){
   const links=posts.map(p=>'  <url><loc>'+origin+'/articles/'+p.slug+'/</loc></url>').join('\n');
   sitemap=sitemap.replace('</urlset>',links+'\n</urlset>');
   await writeFile('sitemap.xml',sitemap);
-  const feed='<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>MarrowVeil Studios Devlog</title><link>'+origin+'/blog</link><description>News, studio updates, and development dispatches.</description>'+
+  const feed='<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>MarrowVeil Studios Devlog</title><link>'+origin+'/blog/</link><description>News, studio updates, and development dispatches.</description>'+
     posts.map(p=>'<item><title>'+xml(p.title)+'</title><link>'+origin+'/articles/'+p.slug+'/</link><guid isPermaLink="true">'+origin+'/articles/'+p.slug+'/</guid><description>'+xml(p.excerpt)+'</description><pubDate>'+new Date(p.published_at).toUTCString()+'</pubDate></item>').join('')+
     '</channel></rss>\n';
   await writeFile('feed.xml',feed);

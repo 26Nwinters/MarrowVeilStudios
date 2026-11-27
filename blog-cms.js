@@ -58,7 +58,7 @@
     window.MARROWVEIL_SUPABASE_URL,
     window.MARROWVEIL_SUPABASE_PUBLISHABLE_KEY
   );
-  const articleHref = slug => "/article.html?slug=" + encodeURIComponent(slug);
+  const articleHref = slug => "/article/?slug=" + encodeURIComponent(slug);
   function buildCard(post) {
     const href = articleHref(post.slug);
     return '<article class="blog-card" data-category="' + esc(post.category) + '">' +

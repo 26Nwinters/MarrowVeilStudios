@@ -5,8 +5,8 @@ import path from 'node:path';
 
 const read = p => readFileSync(p, 'utf8');
 const routes = ['about', 'blog', 'contact', 'games', 'hourglass', 'mekaiarchives', 'press', 'privacy'];
-const publicPages = ['index.html', 'article.html', ...routes.map(r => r + '.html'), ...routes.map(r => r + '/index.html')];
-const canonical = r => 'https://marrowveilstudios.com/' + (r === 'index' ? '' : r);
+const publicPages = ['index.html', 'article.html', 'article/index.html', ...routes.map(r => r + '.html'), ...routes.map(r => r + '/index.html')];
+const canonical = r => 'https://marrowveilstudios.com/' + (r === 'index' ? '' : r + '/');
 const manifest = JSON.parse(read('articles/manifest.json'));
 for (const slug of manifest) publicPages.push('articles/' + slug + '/index.html');
 
@@ -28,7 +28,7 @@ test('every public page has distinct indexing metadata and static navigation', (
     assert.match(html, /<main[^>]*id="main-content"[^>]*>/i, page + ': main landmark');
     assert.match(html, /<a class="skip-link" href="#main-content">/i, page + ': skip link');
     assert.equal((html.match(/<main\b/gi) || []).length, (html.match(/<\/main>/gi) || []).length, page + ': main balance');
-    if (page !== "article.html") assert.equal((html.match(/<h1\b/gi) || []).length, 1, page + ': exactly one H1');
+    if (!["article.html", "article/index.html"].includes(page)) assert.equal((html.match(/<h1\b/gi) || []).length, 1, page + ': exactly one H1');
     assert.doesNotMatch(html, /hero-forest\.jpg|href="#"/i, page + ': no missing image or dead link');
     for (const img of html.match(/<img\b[^>]*>/gi) || []) {
       assert.match(img, /\balt="[^"]*"/i, page + ': image must have alt');
@@ -82,4 +82,19 @@ test('no secrets are present in public config and robots points to sitemap', () 
   assert.match(read('employee/config.js'), /sb_publishable_/);
   assert.doesNotMatch(read('employee/config.js'), /sb_secret_/);
   assert.match(read('robots.txt'), /Sitemap: https:\/\/marrowveilstudios\.com\/sitemap\.xml/);
+});
+
+test('public navigation always links to clean directory routes', () => {
+  for (const page of [...publicPages, '404.html', 'Disconnect.html', 'includes/nav.html', 'includes/footer.html']) {
+    for (const [, href] of read(page).matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
+      const url = new URL(href, 'https://marrowveilstudios.com/');
+      if (url.origin !== 'https://marrowveilstudios.com') continue;
+      assert.doesNotMatch(url.pathname, /\.html$/i, page + ': ' + href);
+      if (routes.includes(url.pathname.replace(/^\/|\/$/g, ''))) {
+        assert.match(href, /^\/[a-z]+\/(?:[?#].*)?$/, page + ': ' + href);
+      }
+    }
+  }
+  assert.equal(read('article/index.html').replace(/  <base href="\/" \/>\n/, ''), read('article.html'));
+  assert.match(read('blog-cms.js'), /"\/article\/\?slug="/);
 });

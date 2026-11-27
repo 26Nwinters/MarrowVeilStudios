@@ -77,12 +77,16 @@ function initNav() {
       button.setAttribute('aria-expanded', String(open));
     });
   });
-  const pieces = window.location.pathname.split('/').filter(Boolean);
-  const last = pieces.at(-1) || 'index';
-  const path = (last === 'index.html' ? 'index' : last.replace(/\.html$/, ''));
-  document.querySelectorAll('.nav-link').forEach(link => {
-    const href = link.getAttribute('href') || '';
-    if (href && href.replace(/\.html$/, '') === path) link.classList.add('active');
+  const route = pathname => pathname
+    .replace(/\/index\.html$/, '/')
+    .replace(/\.html$/, '')
+    .replace(/\/+$/, '') || '/';
+  const current = route(window.location.pathname);
+  document.querySelectorAll('.nav-link, .nav-dropdown-item').forEach(link => {
+    if (link.origin === window.location.origin && route(link.pathname) === current) {
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
+    }
   });
 }
 

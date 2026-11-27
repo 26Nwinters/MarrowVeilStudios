@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base href="/" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#080810">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Article | MarrowVeil Studios">
+  <meta property="og:description" content="Development updates and studio stories from MarrowVeil Studios.">
+  <meta property="og:url" content="https://marrowveilstudios.com/article/">
+  <meta property="og:image" content="https://marrowveilstudios.com/assets/home/Featured_Image_01.png">
+  <link rel="icon" type="image/png" href="favicon_blogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>Article | MarrowVeil Studios</title>
+  <meta name="description" content="Development updates and studio stories from MarrowVeil Studios.">
+  <link rel="canonical" href="https://marrowveilstudios.com/article/">
+  <style>
+    .article-shell{max-width:850px;margin:0 auto;padding:4rem 22px 7rem}
+    .article-back{display:inline-block;color:var(--gold,#c9aa73);margin-bottom:2rem;text-decoration:none}
+    .article-kicker{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#c9aa73)}
+    .article-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,8vw,5.8rem);line-height:.98;margin:.7rem 0 1rem;overflow-wrap:anywhere}
+    .article-excerpt{font-size:1.15rem;line-height:1.8;opacity:.82;max-width:700px}
+    .article-date{font-size:.78rem;opacity:.65;margin:1.2rem 0 2rem}
+    .article-cover{display:block;width:100%;max-height:540px;object-fit:cover;margin:2rem 0 3rem}
+    .article-content{font-size:1.04rem;line-height:1.9;overflow-wrap:anywhere}
+    .article-content h2,.article-content h3{font-family:'Bebas Neue',sans-serif;line-height:1.1;margin:2.4rem 0 .8rem}
+    .article-content p{white-space:pre-wrap;margin:0 0 1.4rem}
+    .article-content blockquote{margin:2rem 0;padding:.5rem 1.3rem;border-left:2px solid var(--gold,#c9aa73);opacity:.88}
+    .article-content figure{margin:2.3rem 0}
+    .article-content figure img{width:100%;height:auto;max-height:600px;object-fit:contain}
+    .article-content figcaption{font-size:.8rem;opacity:.7;margin-top:.6rem}
+    .article-content a{color:var(--gold,#c9aa73);text-decoration:underline;text-underline-offset:4px}
+    .article-video{position:relative;aspect-ratio:16/9;margin:2rem 0}
+    .article-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .article-state{padding:3rem 0;color:inherit;opacity:.8}
+  </style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Article | MarrowVeil Studios">
+<meta name="twitter:description" content="Development updates and studio stories from MarrowVeil Studios.">
+<meta name="twitter:image" content="https://marrowveilstudios.com/assets/home/Featured_Image_01.png">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+<nav id="nav">
+  <div class="container">
+    <div class="nav-inner">
+
+      <a class="nav-logo" href="/" style="flex-direction:row;align-items:center;gap:0.6rem;text-decoration:none;">
+        <img src="assets/logo/logo_extracted_2.png" alt="MarrowVeil Studios" style="height:2.2rem;width:auto;filter:drop-shadow(0 0 6px rgba(255,255,255,0.35));" />
+      </a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="/">Home</a>
+
+        <!-- Games dropdown -->
+        <div class="nav-dropdown" id="gamesDropdown">
+          <button class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="games-menu">
+            Games
+            <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="nav-dropdown-menu" id="games-menu">
+            <a class="nav-dropdown-item" href="/games/">All Games</a>
+            <a class="nav-dropdown-item" href="/hourglass/">HourGlass</a>
+            <a class="nav-dropdown-item" href="/mekaiarchives/">Mek-Ai Archives</a>
+          </div>
+        </div>
+        <a class="nav-link" href="/about/">About Us</a>
+        <a class="nav-link" href="/blog/">Blog</a>
+        <a class="nav-link" href="/press/">Press</a>
+        <a class="btn-gold" style="padding:.5rem 1.25rem;font-size:.75rem;" href="/contact/">Contact</a>
+      </div>
+
+      <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu" aria-controls="mobile-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="nav-mobile" id="mobile-menu">
+    <div class="nav-mobile-inner">
+      <a class="nav-link" href="/" onclick="closeMobile()">Home</a>
+
+      <!-- Mobile games accordion -->
+      <div class="nav-mobile-group">
+        <button class="nav-link nav-mobile-group-trigger" aria-expanded="false">
+          Games
+          <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="nav-mobile-group-items" id="mobile-games-menu">
+          <a class="nav-link nav-mobile-sub" href="/games/" onclick="closeMobile()">All Games</a>
+          <a class="nav-link nav-mobile-sub" href="/hourglass/" onclick="closeMobile()">HourGlass</a>
+          <a class="nav-link nav-mobile-sub" href="/mekaiarchives/" onclick="closeMobile()">Mek-Ai Archives</a>
+        </div>
+      </div>
+      <a class="nav-link" href="/about/" onclick="closeMobile()">About Us</a>
+      <a class="nav-link" href="/blog/" onclick="closeMobile()">Blog</a>
+      <a class="nav-link" href="/press/" onclick="closeMobile()">Press</a>
+      <a class="btn-gold" style="margin-top:.5rem;" href="/contact/" onclick="closeMobile()">Contact</a>
+    </div>
+  </div>
+</nav>
+  <main class="article-shell" id="main-content" tabindex="-1">
+    <a class="article-back" href="/blog/">← Back to the Devlog</a>
+    <article id="article-content" class="article-state" aria-live="polite">Loading article…</article>
+  </main>
+  <footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div style="display:flex;flex-direction:row;align-items:center;gap:0.6rem;">
+         <img src="assets/logo/logo_extracted_2.png" alt="MarrowVeil Studios" style="height:2rem;width:auto;filter:drop-shadow(0 0 5px rgba(255,255,255,0.25));" />
+        <div style="display:flex;flex-direction:column;gap:.15rem;">
+          <span class="footer-logo-main">MARROWVEIL</span>
+          <span class="footer-logo-sub">STUDIOS</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a class="footer-link" href="/">Home</a>
+        <a class="footer-link" href="/games/">Games</a>
+        <a class="footer-link" href="/about/">About</a>
+        <a class="footer-link" href="/press/">Press</a>
+        <a class="footer-link" href="/contact/">Contact</a>
+        <a class="footer-link" href="/privacy/">Privacy</a>
+      </div>
+      <span class="footer-copy">© 2026 MarrowVeil Studios. All rights reserved.</span>
+    </div>
+    <p class="footer-tagline">Where Stories Take Root</p>
+  </div>
+</footer>
+  <script src="script.js"></script>
+  <script src="employee/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="article.js"></script>
+</body>
+</html>
