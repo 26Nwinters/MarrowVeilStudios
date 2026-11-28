@@ -331,7 +331,11 @@ html.js-reveal .reveal.revealed { opacity: 1; transform: translateY(0); }
   align-items: center;
   gap: 0.5rem;
   z-index: 2;
-  animation: fadeUp 1s ease both 1.2s;
+  animation: heroScrollFadeUp 1s ease both 1.2s;
+}
+@keyframes heroScrollFadeUp {
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
 }
 .hero-scroll-label {
   font-family: var(--font-body);
