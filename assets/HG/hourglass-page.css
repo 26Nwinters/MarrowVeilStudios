@@ -40,11 +40,11 @@
 .hg-story-body{font:500 clamp(1.05rem,1.5vw,1.28rem)/1.42 'Cormorant Garamond',Georgia,serif;color:#e0d4c2;margin-bottom:14px}
 .hg-story-copy .hg-button{margin-top:8px}
 .hg-story-single{display:flex;justify-content:center;padding:8px 12px 10px}
-.hg-print{display:block;position:relative;background:linear-gradient(110deg,#6d5b40,#c6ad83 20%,#948066 45%,#c4af8d 70%,#7e6b4d);padding:6px;box-shadow:0 9px 24px #000b,0 0 1px #e3cba2;transition:transform .25s;isolation:isolate}
-.hg-print::after{content:"";position:absolute;inset:0;pointer-events:none;background:url('/assets/HG/hg-grain.svg');mix-blend-mode:multiply;opacity:.65}
-.hg-print img{width:100%;height:auto;object-fit:contain}
-.hg-story-single .hg-print{width:min(100%,290px);margin:0;transform:rotate(-2deg)}
-.hg-story-single .hg-print:hover,.hg-story-single .hg-print:focus-visible{transform:rotate(0deg);z-index:2}
+.hg-nyli-portrait{display:block;position:relative;background:linear-gradient(110deg,#6d5b40,#c6ad83 20%,#948066 45%,#c4af8d 70%,#7e6b4d);padding:6px;box-shadow:0 9px 24px #000b,0 0 1px #e3cba2;transition:transform .25s;isolation:isolate}
+.hg-nyli-portrait::after{content:"";position:absolute;inset:0;pointer-events:none;background:url('/assets/HG/hg-grain.svg');mix-blend-mode:multiply;opacity:.65}
+.hg-nyli-portrait img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;max-height:none}
+.hg-story-single .hg-nyli-portrait{width:min(100%,340px);margin:0;transform:rotate(-2deg)}
+.hg-story-single .hg-nyli-portrait:hover,.hg-story-single .hg-nyli-portrait:focus-visible{transform:rotate(0deg);z-index:2}
 .hg-section-title{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,30px);font:500 clamp(1.35rem,2.6vw,2.4rem)/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;margin:0 0 23px}
 .hg-section-title::before,.hg-section-title::after{content:"";height:1px;flex:0 1 130px;background:linear-gradient(90deg,transparent,#b38a4f)}
 .hg-section-title::after{transform:rotate(180deg)}
@@ -60,6 +60,6 @@
 .hg-updates .hg-status{font:400 .67rem/1.5 'Outfit',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#bdb09d;margin:20px 0 0}
 .hg-page footer{border-top:1px solid #5c4b35;background:#0b0b0a}
 @media(max-width:1050px){.hg-page #nav .nav-links{gap:1.1rem}.hg-page #nav .nav-link{letter-spacing:.1em}.hg-page .hg-wordmark{font-size:1.1rem}}
-@media(max-width:767px){.hg-page .hg-wrap{width:calc(100% - 36px)}.hg-hero{min-height:490px;align-items:center}.hg-hero::after{background:linear-gradient(0deg,#0b0b0b,#0b0b0b40 55%,#0b0b0b70)}.hg-lockup{width:100%;margin:auto;padding:22px 0}.hg-logo{max-width:600px}.hg-hero-eyebrow{letter-spacing:.22em}.hg-hero-tagline{max-width:360px}.hg-actions{gap:10px}.hg-features{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 0;padding:22px 0}.hg-feature:nth-child(2)::after{display:none}.hg-feature h2{letter-spacing:.14em}.hg-story-grid{grid-template-columns:1fr;gap:26px}.hg-story-single{width:100%;margin:auto}.hg-story-single .hg-print{width:min(100%,270px)}.hg-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.hg-section-title{letter-spacing:.12em}}
+@media(max-width:767px){.hg-page .hg-wrap{width:calc(100% - 36px)}.hg-hero{min-height:490px;align-items:center}.hg-hero::after{background:linear-gradient(0deg,#0b0b0b,#0b0b0b40 55%,#0b0b0b70)}.hg-lockup{width:100%;margin:auto;padding:22px 0}.hg-logo{max-width:600px}.hg-hero-eyebrow{letter-spacing:.22em}.hg-hero-tagline{max-width:360px}.hg-actions{gap:10px}.hg-features{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 0;padding:22px 0}.hg-feature:nth-child(2)::after{display:none}.hg-feature h2{letter-spacing:.14em}.hg-story-grid{grid-template-columns:1fr;gap:26px}.hg-story-single{width:100%;margin:auto}.hg-story-single .hg-nyli-portrait{width:min(100%,300px)}.hg-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.hg-section-title{letter-spacing:.12em}}
 @media(max-width:360px){.hg-actions{flex-direction:column;align-items:stretch}.hg-feature{padding-inline:6px}.hg-page .hg-button{letter-spacing:.13em}}
 @media(prefers-reduced-motion:reduce){.hg-page *{scroll-behavior:auto!important;transition:none!important}}
