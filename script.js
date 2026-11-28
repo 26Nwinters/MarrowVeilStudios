@@ -142,3 +142,22 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroParallax();
   loadIncludes();
 });
+
+// Public-site analytics: Metricool's cookieless visit tracker.
+(() => {
+  if (!['marrowveilstudios.com', 'www.marrowveilstudios.com'].includes(window.location.hostname)) return;
+  if (/^\/employee(?:\/|\.html|$)/i.test(window.location.pathname)) return;
+  if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+  if (document.getElementById('metricool-tracker')) return;
+
+  const tracker = document.createElement('script');
+  tracker.id = 'metricool-tracker';
+  tracker.async = true;
+  tracker.src = 'https://tracker.metricool.com/resources/be.js';
+  tracker.addEventListener('load', () => {
+    if (typeof window.beTracker?.t === 'function') {
+      window.beTracker.t({hash: '7a87673b9a1dce8c9ed8e40046bd6afc'});
+    }
+  }, { once: true });
+  document.head.appendChild(tracker);
+})();
