@@ -9,7 +9,8 @@ Official website: https://marrowveilstudios.com/
 
 ## Main files
 - `index.html`: homepage
-- `games.html`, `hourglass.html`, `mekaiarchives.html`: game pages
+- `hourglass.html`: current game page
+- `games.html`, `mekaiarchives.html`: legacy URL redirects; these are excluded from the sitemap
 - `about.html`, `contact.html`, `press.html`, `blog.html`: studio information
 - `shop.html`: shop interface
 - `style.css`, `script.js`: public styling and interactions

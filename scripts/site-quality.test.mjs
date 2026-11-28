@@ -4,14 +4,15 @@ import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
 const read = p => readFileSync(p, 'utf8');
-const routes = ['about', 'blog', 'contact', 'games', 'hourglass', 'mekaiarchives', 'press', 'privacy'];
+const routes = ['about', 'blog', 'contact', 'hourglass', 'press', 'privacy'];
+const retiredRoutes = ['games', 'mekaiarchives'];
 const publicPages = ['index.html', 'article.html', 'article/index.html', ...routes.map(r => r + '.html'), ...routes.map(r => r + '/index.html')];
 const canonical = r => 'https://marrowveilstudios.com/' + (r === 'index' ? '' : r + '/');
 const manifest = JSON.parse(read('articles/manifest.json'));
 for (const slug of manifest) publicPages.push('articles/' + slug + '/index.html');
 
 test('clean and .html routes contain identical content apart from base href', () => {
-  for (const name of routes) {
+  for (const name of [...routes, ...retiredRoutes]) {
     assert.equal(read(name + '/index.html').replace(/  <base href="\/" \/>\n?/, '').replace(name === 'privacy' ? /<head>\n(?=<meta charset="utf-8">)/ : /NEVER_MATCH_THIS/, '<head>'), read(name + '.html'), name);
   }
 });
@@ -97,4 +98,24 @@ test('public navigation always links to clean directory routes', () => {
   }
   assert.equal(read('article/index.html').replace(/  <base href="\/" \/>\n/, ''), read('article.html'));
   assert.match(read('blog-cms.js'), /"\/article\/\?slug="/);
+});
+
+test('the public site focuses on HourGlass and retires planned-project listings', () => {
+  for (const page of [...publicPages, '404.html', 'includes/nav.html', 'includes/footer.html']) {
+    const html = read(page);
+    assert.doesNotMatch(html, /href="\/(?:games|mekaiarchives)\/"|Mek-Ai Archives|>All Games<|>Our Games</i, page);
+    if (page !== '404.html') assert.match(html, /href="\/hourglass\/"/, page + ': direct game link');
+  }
+  assert.doesNotMatch(read('sitemap.xml'), /\/(?:games|mekaiarchives)\//);
+  assert.doesNotMatch(read('llms.txt'), /Mek-Ai Archives|\/games\b|temporarily paused/);
+  for (const route of retiredRoutes) {
+    const target = route === 'games' ? '/hourglass/' : '/';
+    for (const page of [route + '.html', route + '/index.html']) {
+      const html = read(page);
+      assert.match(html, /name="robots" content="noindex, follow"/);
+      assert.ok(html.includes('http-equiv="refresh" content="0; url=' + target + '"'), page);
+      assert.ok(html.includes('rel="canonical" href="https://marrowveilstudios.com' + target + '"'), page);
+      assert.ok(html.includes('href="' + target + '"'), page + ': fallback link');
+    }
+  }
 });
