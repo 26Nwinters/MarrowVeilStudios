@@ -14,9 +14,8 @@
 .hg-page #main-content::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:url('/assets/HG/hg-grain.svg') repeat;opacity:.13;mix-blend-mode:soft-light}
 .hg-page .hg-wrap{width:min(100% - clamp(40px,10vw,144px),1320px);margin-inline:auto}
 .hg-hero{min-height:clamp(430px,43vw,650px);position:relative;isolation:isolate;display:flex;align-items:center;border-bottom:1px solid var(--hg-rule);overflow:hidden}
-.hg-hero::before{content:"";position:absolute;inset:0;z-index:-3;background:url('/assets/games/hourglass-banner.webp') center 50%/cover;opacity:.18;filter:grayscale(.6)}
-.hg-hero-art{position:absolute;right:0;top:0;bottom:0;width:48%;z-index:-2;background:url('/assets/HG/hourglass-hero-art.webp') center 47%/cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 38%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%)}
-.hg-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a0a09 0%,#0a0a09c4 42%,transparent 77%),linear-gradient(0deg,#0b0b0b 0%,transparent 21%,transparent 85%,#0b0b0b50)}
+.hg-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url('/assets/games/hourglass-banner.webp') center 47%/cover no-repeat;opacity:1;filter:saturate(.85)}
+.hg-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090908e8 0%,#090908b0 38%,#09090830 78%,#09090820),linear-gradient(0deg,#0b0b0b 0%,transparent 28%,transparent 85%,#0b0b0b35)}
 .hg-lockup{width:68%;max-width:820px;text-align:center;padding:28px 0 36px}
 .hg-logo{width:100%;height:auto;display:block;mix-blend-mode:screen;filter:contrast(1.07);margin:0 auto}
 .hg-hero-eyebrow{font:500 clamp(.62rem,1.2vw,.94rem)/1.5 'Cormorant Garamond',Georgia,serif;letter-spacing:.43em;text-transform:uppercase;color:#eadfca;margin:0 auto 14px}
@@ -40,13 +39,12 @@
 .hg-story-heading{font:500 clamp(1.85rem,3.15vw,3.15rem)/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:.035em;text-transform:uppercase;margin:0 0 14px;text-wrap:balance}
 .hg-story-body{font:500 clamp(1.05rem,1.5vw,1.28rem)/1.42 'Cormorant Garamond',Georgia,serif;color:#e0d4c2;margin-bottom:14px}
 .hg-story-copy .hg-button{margin-top:8px}
-.hg-photo-stack{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto;align-items:start;padding:8px 12px 10px}
+.hg-story-single{display:flex;justify-content:center;padding:8px 12px 10px}
 .hg-print{display:block;position:relative;background:linear-gradient(110deg,#6d5b40,#c6ad83 20%,#948066 45%,#c4af8d 70%,#7e6b4d);padding:6px;box-shadow:0 9px 24px #000b,0 0 1px #e3cba2;transition:transform .25s;isolation:isolate}
 .hg-print::after{content:"";position:absolute;inset:0;pointer-events:none;background:url('/assets/HG/hg-grain.svg');mix-blend-mode:multiply;opacity:.65}
-.hg-print img{width:100%;aspect-ratio:16/9;object-fit:cover;filter:saturate(.72) brightness(.86) contrast(1.06)}
-.hg-print:first-child{grid-column:1/10;grid-row:1;transform:rotate(-3deg)}
-.hg-print:last-child{grid-column:5/13;grid-row:2;transform:rotate(2deg);margin-top:-20%;z-index:1}
-.hg-print:hover{transform:rotate(0deg);z-index:2}
+.hg-print img{width:100%;height:auto;object-fit:contain}
+.hg-story-single .hg-print{width:min(100%,290px);margin:0;transform:rotate(-2deg)}
+.hg-story-single .hg-print:hover,.hg-story-single .hg-print:focus-visible{transform:rotate(0deg);z-index:2}
 .hg-section-title{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,30px);font:500 clamp(1.35rem,2.6vw,2.4rem)/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;margin:0 0 23px}
 .hg-section-title::before,.hg-section-title::after{content:"";height:1px;flex:0 1 130px;background:linear-gradient(90deg,transparent,#b38a4f)}
 .hg-section-title::after{transform:rotate(180deg)}
@@ -62,6 +60,6 @@
 .hg-updates .hg-status{font:400 .67rem/1.5 'Outfit',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#bdb09d;margin:20px 0 0}
 .hg-page footer{border-top:1px solid #5c4b35;background:#0b0b0a}
 @media(max-width:1050px){.hg-page #nav .nav-links{gap:1.1rem}.hg-page #nav .nav-link{letter-spacing:.1em}.hg-page .hg-wordmark{font-size:1.1rem}}
-@media(max-width:767px){.hg-page .hg-wrap{width:calc(100% - 36px)}.hg-hero{min-height:490px;align-items:center}.hg-hero-art{width:100%;opacity:.4;mask-image:linear-gradient(0deg,#000,transparent 95%);-webkit-mask-image:linear-gradient(0deg,#000,transparent 95%)}.hg-hero::after{background:linear-gradient(0deg,#0b0b0b,#0b0b0b40 55%,#0b0b0b70)}.hg-lockup{width:100%;margin:auto;padding:22px 0}.hg-logo{max-width:600px}.hg-hero-eyebrow{letter-spacing:.22em}.hg-hero-tagline{max-width:360px}.hg-actions{gap:10px}.hg-features{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 0;padding:22px 0}.hg-feature:nth-child(2)::after{display:none}.hg-feature h2{letter-spacing:.14em}.hg-story-grid{grid-template-columns:1fr;gap:26px}.hg-photo-stack{max-width:620px;width:100%;margin:auto}.hg-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.hg-section-title{letter-spacing:.12em}}
+@media(max-width:767px){.hg-page .hg-wrap{width:calc(100% - 36px)}.hg-hero{min-height:490px;align-items:center}.hg-hero::after{background:linear-gradient(0deg,#0b0b0b,#0b0b0b40 55%,#0b0b0b70)}.hg-lockup{width:100%;margin:auto;padding:22px 0}.hg-logo{max-width:600px}.hg-hero-eyebrow{letter-spacing:.22em}.hg-hero-tagline{max-width:360px}.hg-actions{gap:10px}.hg-features{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 0;padding:22px 0}.hg-feature:nth-child(2)::after{display:none}.hg-feature h2{letter-spacing:.14em}.hg-story-grid{grid-template-columns:1fr;gap:26px}.hg-story-single{width:100%;margin:auto}.hg-story-single .hg-print{width:min(100%,270px)}.hg-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.hg-section-title{letter-spacing:.12em}}
 @media(max-width:360px){.hg-actions{flex-direction:column;align-items:stretch}.hg-feature{padding-inline:6px}.hg-page .hg-button{letter-spacing:.13em}}
 @media(prefers-reduced-motion:reduce){.hg-page *{scroll-behavior:auto!important;transition:none!important}}
